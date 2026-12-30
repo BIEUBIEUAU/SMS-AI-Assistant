@@ -107,7 +107,6 @@ class MainActivity : ComponentActivity() {
     private fun requestSmsPermissionsIfNeeded() {
         val permissions = arrayOf(
             Manifest.permission.RECEIVE_SMS,
-            Manifest.permission.READ_SMS,
             Manifest.permission.SEND_SMS
         )
         val missing = permissions.filter {

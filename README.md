@@ -1,22 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# SMS AI Assistant
 
-# Run and deploy your AI Studio app
+Ứng dụng Android dùng Groq AI để tự động trả lời SMS trên điện thoại cá nhân.
 
-This contains everything you need to run your app locally.
+## Chức năng
+- Tự nhận SMS đến từ số điện thoại đã được cho phép.
+- Gửi câu hỏi đến Groq API và tự gửi câu trả lời SMS về người gửi.
+- Giới hạn câu trả lời tối đa 170 ký tự.
+- Lưu lịch sử xử lý trên thiết bị.
+- Mã hóa Groq API Key bằng Android Keystore.
+- Chống xử lý lặp câu hỏi trong thời gian cấu hình.
+- Xử lý nền bằng WorkManager.
 
-View your app in AI Studio: https://ai.studio/apps/1308c4a6-11b9-41e8-b0ec-7d9f39d06bda
+## Cài đặt
+1. Cài APK trên điện thoại Android.
+2. Mở ứng dụng và cấp quyền Nhận SMS, Đọc SMS, Gửi SMS.
+3. Vào **Cài đặt**, dán Groq API Key rồi nhấn **Lưu API Key**.
+4. Nhấn **Kiểm tra kết nối AI**.
+5. Thêm số điện thoại của máy gửi (SIM 1) vào danh sách được phép.
+6. Bật **Trợ lý trả lời AI**.
+7. Trong cài đặt SIM của Android, chọn **SIM 2** làm SIM mặc định gửi SMS.
+8. Trên Xiaomi/MIUI, bật Tự khởi chạy và đặt tiết kiệm pin thành Không hạn chế.
 
-## Run Locally
+## Build APK
+GitHub Actions tự build APK debug khi có commit lên nhánh `main`.
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+Mở tab **Actions** → chọn **Android APK Build** → mở lần chạy thành công → tải artifact `SMS-AI-Assistant-debug`.
 
+Có thể build thủ công bằng Android Studio hoặc:
+```bash
+./gradlew :app:assembleDebug
+```
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+## Lưu ý
+- Groq có hạn mức miễn phí; không bảo đảm miễn phí vô hạn.
+- SMS có thể phát sinh cước theo nhà mạng. Tiếng Việt có dấu thường dùng nhiều phân đoạn SMS; 170 ký tự có thể thành nhiều SMS tính cước.
+- Ứng dụng dùng SIM mặc định gửi SMS của Android. Hãy chọn SIM 2 làm SIM mặc định.
+- Đây là APK cài thủ công cá nhân. Quyền SMS chịu chính sách hạn chế của Google Play nếu muốn phát hành lên Play Store.
+- Không đưa Groq API Key vào GitHub hoặc chia sẻ công khai.

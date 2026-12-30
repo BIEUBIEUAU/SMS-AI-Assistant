@@ -1,12 +1,16 @@
 package com.example
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -78,12 +82,17 @@ enum class AppTab(
 
 class MainActivity : ComponentActivity() {
 
+    companion object {
+        private const val SMS_PERMISSION_REQUEST = 4102
+    }
+
     private val viewModel: MainViewModel by viewModels {
         MainViewModel.Factory((application as SmsAiApplication).container)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestSmsPermissionsIfNeeded()
         enableEdgeToEdge()
         handleIncomingShareIntent(intent)
         viewModel.syncStatusNotification()
@@ -92,6 +101,20 @@ class MainActivity : ComponentActivity() {
             SmsAiAssistantTheme {
                 SmsAiAssistantApp(viewModel = viewModel)
             }
+        }
+    }
+
+    private fun requestSmsPermissionsIfNeeded() {
+        val permissions = arrayOf(
+            Manifest.permission.RECEIVE_SMS,
+            Manifest.permission.READ_SMS,
+            Manifest.permission.SEND_SMS
+        )
+        val missing = permissions.filter {
+            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (missing.isNotEmpty()) {
+            ActivityCompat.requestPermissions(this, missing.toTypedArray(), SMS_PERMISSION_REQUEST)
         }
     }
 

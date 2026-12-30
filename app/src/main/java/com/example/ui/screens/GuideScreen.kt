@@ -75,12 +75,12 @@ fun GuideScreen(
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
-                            text = "Chế độ an toàn Google Play Creator Program",
+                            text = "Chế độ tự động SMS (cài APK thủ công)",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Text(
-                            text = "Phiên bản hiện tại KHÔNG khai báo quyền RECEIVE_SMS, READ_SMS hay SEND_SMS vì các quyền này bị cấm trên Google Play Creator Program. Thay vào đó, ứng dụng hỗ trợ nhận nội dung qua Chia sẻ (Share), kiểm tra số được phép, gọi Groq AI ≤170 ký tự và mở ứng dụng Tin nhắn (smsto:) để bạn xác nhận gửi.",
+                            text = "Ứng dụng cần quyền nhận, đọc và gửi SMS. Chỉ cài APK trên thiết bị cá nhân; không phát hành Google Play nếu chưa đáp ứng chính sách quyền SMS. Chỉ số điện thoại đã đăng ký mới được xử lý.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -105,12 +105,12 @@ fun GuideScreen(
         item {
             GuideStepCard(
                 icon = Icons.Outlined.Share,
-                step = "Bước 2 • Thêm số SIM 1 & trả lời tin nhắn",
+                step = "Bước 2 • Đăng ký số và bật trả lời tự động",
                 bullets = listOf(
                     "Trong tab Cài đặt → Số điện thoại được phép → thêm số bạn cho phép hỏi (hỗ trợ cả 09... và +84...).",
-                    "Khi có SMS gửi đến Xiaomi Mi 11 Lite 5G, mở tin nhắn → nhấn giữ nội dung → chọn Chia sẻ (hoặc Sao chép) vào SMS AI Assistant.",
-                    "Ứng dụng tự kiểm tra số gửi, gọi Groq AI tiếng Việt tối đa 170 ký tự và tự rút gọn nếu vượt quá.",
-                    "Nhấn Mở Tin nhắn để chuyển sang ứng dụng SMS mặc định với người nhận & nội dung đã điền sẵn."
+                    "Thêm số điện thoại máy 1 vào danh sách được phép trong Cài đặt.",
+                    "Bật công tắc trợ lý. Khi SMS đến, ứng dụng tự gọi Groq AI và gửi câu trả lời về máy 1.",
+                    "Câu trả lời tối đa 170 ký tự; lịch sử ghi trạng thái đã gửi hoặc lỗi."
                 )
             )
         }
@@ -133,7 +133,7 @@ fun GuideScreen(
                 icon = Icons.Outlined.PhoneAndroid,
                 step = "Lưu ý SIM kép & chi phí SMS",
                 bullets = listOf(
-                    "Khi nhấn Mở Tin nhắn trên Xiaomi Mi 11 Lite 5G, bạn có thể chọn đúng SIM 1 trước khi bấm Gửi.",
+                    "Trong Cài đặt Android → SIM & mạng di động → SIM mặc định cho SMS, chọn SIM 2 để gửi câu trả lời.",
                     "Tiếng Việt có dấu (UCS-2) có giới hạn 70 ký tự mỗi tin chuẩn; từ 71–134 ký tự là 2 tin, 135–170 ký tự là 3 tin. Bạn có thể kéo thanh trượt độ dài xuống 70 hoặc 134 ký tự trong Cài đặt nếu muốn tiết kiệm cước SMS.",
                     "Model mặc định llama-3.3-70b-versatile và llama-3.1-8b-instant đều hỗ trợ gói miễn phí Groq."
                 )
@@ -164,7 +164,7 @@ fun GuideScreen(
                         tint = MaterialTheme.colorScheme.secondary
                     )
                     Text(
-                        text = "Nếu bạn muốn bật chế độ tự động nhận và gửi SMS nền hoàn toàn (dành riêng cho APK cài thủ công cá nhân, không đăng lên Google Play Creator Program), hãy xác nhận lại trong khung chat để bổ sung trình nhận SMS nền và Foreground Service.",
+                        text = "Trên MIUI, hãy bật Tự khởi chạy và đặt Pin → Không hạn chế. Cho phép SMS khi ứng dụng hỏi quyền. WorkManager xử lý câu trả lời nền; thời điểm gửi còn phụ thuộc kết nối Internet và hạn mức Groq.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

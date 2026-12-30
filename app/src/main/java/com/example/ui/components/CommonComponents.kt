@@ -132,7 +132,8 @@ fun StatusBadge(
             MaterialTheme.colorScheme.secondaryContainer,
             Icons.Outlined.Schedule
         )
-        SmsHistoryStatus.READY_TO_SEND -> Triple(
+        SmsHistoryStatus.READY_TO_SEND,
+        SmsHistoryStatus.SENT_SMS -> Triple(
             if (isDark) StatusSuccessDark else StatusSuccess,
             MaterialTheme.colorScheme.primaryContainer,
             Icons.Outlined.CheckCircle

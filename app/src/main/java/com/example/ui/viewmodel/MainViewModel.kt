@@ -76,7 +76,8 @@ class MainViewModel(
             val matchFilter = when (filter) {
                 HistoryFilter.ALL -> true
                 HistoryFilter.SUCCESS -> entry.statusEnum == SmsHistoryStatus.READY_TO_SEND ||
-                    entry.statusEnum == SmsHistoryStatus.OPENED_SMS
+                    entry.statusEnum == SmsHistoryStatus.OPENED_SMS ||
+                    entry.statusEnum == SmsHistoryStatus.SENT_SMS
                 HistoryFilter.BLOCKED -> entry.statusEnum == SmsHistoryStatus.BLOCKED_UNKNOWN
                 HistoryFilter.LOOP -> entry.statusEnum == SmsHistoryStatus.SKIPPED_LOOP
                 HistoryFilter.ERROR -> entry.statusEnum == SmsHistoryStatus.ERROR_API ||

@@ -121,7 +121,8 @@ class MainViewModel(
             historyCount = list.size,
             successCount = list.count {
                 it.statusEnum == SmsHistoryStatus.READY_TO_SEND ||
-                    it.statusEnum == SmsHistoryStatus.OPENED_SMS
+                    it.statusEnum == SmsHistoryStatus.OPENED_SMS ||
+                    it.statusEnum == SmsHistoryStatus.SENT_SMS
             },
             blockedCount = list.count { it.statusEnum == SmsHistoryStatus.BLOCKED_UNKNOWN }
         )

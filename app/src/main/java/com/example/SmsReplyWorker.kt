@@ -1,7 +1,6 @@
 package com.example
 
 import android.telephony.SmsManager
-import android.telephony.SubscriptionManager
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.example.domain.ProcessOutcome
@@ -20,12 +19,8 @@ class SmsReplyWorker(
         return when (val outcome = app.container.smsAssistantEngine.processIncomingMessage(sender, body)) {
             is ProcessOutcome.Success -> {
                 try {
-                    val subscriptionId = SubscriptionManager.getDefaultSmsSubscriptionId()
-                    val manager = if (subscriptionId != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
-                        SmsManager.getSmsManagerForSubscriptionId(subscriptionId)
-                    } else {
-                        SmsManager.getDefault()
-                    }
+                    // Uses the SIM selected as the phone's default for SMS sending.
+                    val manager = SmsManager.getDefault()
                     val parts = manager.divideMessage(outcome.historyEntry.reply)
                     if (parts.size > 1) {
                         manager.sendMultipartTextMessage(sender, null, parts, null, null)

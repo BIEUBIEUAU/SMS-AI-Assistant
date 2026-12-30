@@ -3,16 +3,14 @@ package com.example
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.telephony.SmsManager
-import android.telephony.Telephony
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
+import android.provider.Telephony
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.workDataOf
 
 /**
- * Receives incoming SMS and asks the configured Groq assistant to reply.
- * The app only processes senders explicitly allow-listed in Settings.
+ * Enqueues incoming SMS for reliable background processing.
+ * The worker validates the sender against the app's allow-list before replying.
  */
 class IncomingSmsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -24,30 +22,12 @@ class IncomingSmsReceiver : BroadcastReceiver() {
         val body = messages.joinToString(separator = "") { it.messageBody.orEmpty() }.trim()
         if (body.isBlank()) return
 
-        val pending = goAsync()
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                val app = context.applicationContext as SmsAiApplication
-                when (val outcome = app.container.smsAssistantEngine.processIncomingMessage(sender, body)) {
-                    is com.example.domain.ProcessOutcome.Success -> {
-                        val smsManager = SmsManager.getDefault()
-                        val parts = smsManager.divideMessage(outcome.historyEntry.reply)
-                        if (parts.size > 1) {
-                            smsManager.sendMultipartTextMessage(sender, null, parts, null, null)
-                        } else {
-                            smsManager.sendTextMessage(sender, null, outcome.historyEntry.reply, null, null)
-                        }
-                        app.container.smsAssistantEngine.markSmsSent(outcome.historyEntry.id)
-                    }
-                    else -> Unit
-                }
-            } catch (_: SecurityException) {
-                // Missing SEND_SMS permission: leave the generated reply in history for manual recovery.
-            } catch (_: Exception) {
-                // Keep the receiver resilient; never crash the phone's SMS application.
-            } finally {
-                pending.finish()
-            }
-        }
+        val request = OneTimeWorkRequestBuilder<SmsReplyWorker>()
+            .setInputData(workDataOf(
+                SmsReplyWorker.KEY_SENDER to sender,
+                SmsReplyWorker.KEY_BODY to body
+            ))
+            .build()
+        WorkManager.getInstance(context.applicationContext).enqueue(request)
     }
 }

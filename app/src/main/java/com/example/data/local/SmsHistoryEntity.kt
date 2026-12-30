@@ -7,6 +7,7 @@ enum class SmsHistoryStatus(val displayLabel: String) {
     COMPOSING("Đang xử lý AI"),
     READY_TO_SEND("Sẵn sàng gửi"),
     OPENED_SMS("Đã mở SMS"),
+    SENT_SMS("Đã gửi SMS tự động"),
     BLOCKED_UNKNOWN("Chặn số lạ"),
     SKIPPED_LOOP("Tránh lặp tin"),
     ERROR_NETWORK("Lỗi mạng"),

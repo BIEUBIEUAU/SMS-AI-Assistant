@@ -199,4 +199,8 @@ class SmsAssistantEngine(
     suspend fun markOpenedInSmsApp(entryId: Long) {
         historyRepository.updateStatus(entryId, SmsHistoryStatus.OPENED_SMS)
     }
+
+    suspend fun markSmsSent(entryId: Long) {
+        historyRepository.updateStatus(entryId, SmsHistoryStatus.SENT_SMS)
+    }
 }
